@@ -1,0 +1,24 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "customConditions": [
+      "@shipitfast/source",
+      "react-native"
+    ],
+    "jsx": "react-native",
+    "lib": [
+      "ES2023",
+      "DOM"
+    ],
+    "rootDir": ".",
+    "outDir": "dist/types",
+    "tsBuildInfoFile": "dist/types/.tsbuildinfo",
+    "emitDeclarationOnly": true
+  },
+  "include": [
+    "index.ts",
+    "src"
+  ]
+}

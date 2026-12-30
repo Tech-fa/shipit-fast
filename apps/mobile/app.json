@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "Ship It Fast",
+    "slug": "shipitfast",
+    "version": "0.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "ca.techfa.shipitfast"
+    },
+    "android": {
+      "package": "ca.techfa.shipitfast"
+    }
+  }
+}

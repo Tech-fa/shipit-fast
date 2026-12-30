@@ -1,0 +1,6 @@
+# Every text file has LF line endings, on Windows checkouts too.
+* text=auto eol=lf
+
+*.icns binary
+*.ico binary
+*.png binary
