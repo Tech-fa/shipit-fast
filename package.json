@@ -1,0 +1,23 @@
+{
+  "name": "shipitfast",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.13.0 <23",
+    "pnpm": ">=9.15.0 <10"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r run build",
+    "lint": "node scripts/check-line-endings.mjs && pnpm -r --if-present run lint",
+    "typecheck": "tsc --build",
+    "test": "vitest run --config vitest.scripts.config.ts && pnpm -r run test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

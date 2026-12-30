@@ -1,0 +1,19 @@
+{
+  "name": "@shipitfast/protocol",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Types shared by the desktop app, the phone app, the daemon and the cloud",
+  "type": "module",
+  "exports": {
+    ".": {
+      "@shipitfast/source": "./src/index.ts",
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc --build",
+    "dev": "tsc --build --watch --preserveWatchOutput",
+    "test": "vitest run"
+  }
+}

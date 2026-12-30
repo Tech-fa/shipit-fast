@@ -1,0 +1,44 @@
+{
+  "files": [],
+  "references": [
+    {
+      "path": "packages/protocol"
+    },
+    {
+      "path": "packages/protocol/test"
+    },
+    {
+      "path": "packages/ui"
+    },
+    {
+      "path": "packages/ui/test"
+    },
+    {
+      "path": "services/cloud"
+    },
+    {
+      "path": "services/cloud/test"
+    },
+    {
+      "path": "services/daemon"
+    },
+    {
+      "path": "services/daemon/test"
+    },
+    {
+      "path": "apps/desktop"
+    },
+    {
+      "path": "apps/desktop/test"
+    },
+    {
+      "path": "apps/mobile"
+    },
+    {
+      "path": "apps/mobile/test"
+    },
+    {
+      "path": "./scripts"
+    }
+  ]
+}
