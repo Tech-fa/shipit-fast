@@ -6,15 +6,13 @@ This is the skeleton. Every package builds and has one test, and nothing does re
 
 ## Set up
 
-You need Node.js 22 (22.13 or later) and pnpm 9. Another major version of either stops the install with a message that names the version it expects.
+You need Node.js 22 (22.13 or later) and pnpm 9. Another major version of Node.js, or an older pnpm, stops the install with a message that names the version it expects. A newer pnpm switches to version 9 for this repository by itself.
 
 ```sh
 pnpm install
 pnpm typecheck
 pnpm test
 ```
-
-If you have another version of pnpm, `npx pnpm@9 install` works too.
 
 ## Commands
 
@@ -26,11 +24,11 @@ Run these in the root folder. They cover every package.
 | `pnpm build` | Builds every package into its `dist/` folder |
 | `pnpm typecheck` | Checks the types of all code, tests and config files |
 | `pnpm lint` | Checks that every file has LF line endings. The lint rules come in WI-5110 |
-| `pnpm test` | Runs the Vitest tests. They do not need a build first |
+| `pnpm test` | Runs the Vitest tests. They do not need a build first. Vitest only looks in the `test/` folder of a package |
 
 For one package, add a filter: `pnpm --filter @shipitfast/daemon test`.
 
-To open the desktop app in its own window you also need Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Then run `pnpm --filter @shipitfast/desktop tauri dev`.
+To open the desktop app in its own window you also need Rust and the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/). Stop `pnpm dev` if it is running, because both use the same port. Then run `pnpm --filter @shipitfast/desktop tauri dev`.
 
 ## Folders
 
@@ -48,9 +46,10 @@ To open the desktop app in its own window you also need Rust and the [Tauri prer
 
 ## Add a package
 
-1. Copy `packages/protocol` and change the name, the description and the code.
+1. Copy `packages/protocol` without its `dist` and `node_modules` folders. Change the name, the description, the code and the test.
 2. Add the package and its `test` folder to `references` in the root `tsconfig.json`. Without this, `pnpm typecheck` does not see the package.
 3. To use it from another package, add `"@shipitfast/<name>": "workspace:*"` to that package's dependencies, and its folder to `references` in that package's `tsconfig.json` and `test/tsconfig.json`.
+4. Run `pnpm install`, then `pnpm typecheck` and `pnpm test`. A test fails if a reference is missing.
 
 Inside the repository, a package is read from its source through the `@shipitfast/source` export condition. Built programs and the phone app read its `dist/` folder.
 
